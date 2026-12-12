@@ -1,0 +1,28 @@
+.status { padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+.status h2 { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.status__body { flex: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.status__health { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-right: 16px; border-right: 1px solid var(--edge); }
+.status__health p { font-size: 13px; color: #dfe9e2; }
+
+.status--healthy  { --ring: #3fd25b; --glow: 63, 210, 91; }
+.status--watering { --ring: #2fa8ff; --glow: 47, 168, 255; }
+.status--dry      { --ring: #ff8a2b; --glow: 255, 138, 43; }
+
+.ring {
+  width: 128px; height: 128px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: var(--ring); font-size: 13px; font-weight: 500;
+  border: 6px solid var(--ring);
+  box-shadow: 0 0 22px rgba(var(--glow), 0.45), inset 0 0 22px rgba(var(--glow), 0.18);
+  background: radial-gradient(circle, rgba(var(--glow), 0.2), transparent 70%);
+}
+.status ul { list-style: none; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 22px; font-size: 14px; }
+.status li { display: flex; align-items: center; gap: 12px; }
+.status li.is-ok svg   { color: #35c85a; flex: none; }
+.status li.is-warn svg { color: #ff8a2b; flex: none; }
+
+@media (max-width: 800px) {
+  .status__body { grid-template-columns: 1fr; gap: 20px; }
+  .status__health { border: 0; padding: 0; }
+  .status ul { padding: 0; }
+}
